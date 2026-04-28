@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import roll from "../assets/login-interface.png";
 import result from "../assets/result-interface.png";
 import Link from "next/link";
+import AcademicResults from "@/components/AcademicResults";
 
 const RollNumber = () => {
   const [rollNumber, setRollNumber] = useState("");
@@ -67,17 +68,11 @@ const RollNumber = () => {
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
+        <div className="absolute inset-0 flex items-center justify-center bg-[rgba(0,0,0,0.5)]">
           <div className="bg-[#F1F5F9] rounded-lg shadow-lg text-center relative w-full">
-            <Image src={result} alt="res" className="w-full rounded-lg" />
+            {/* <Image src={result} alt="res" className="w-full rounded-lg" /> */}
+            <AcademicResults rollNumber={rollNumber} setIsModalOpen={setIsModalOpen} />
             <div>
-              {/* Close Button */}
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="absolute top-2 right-3 text-black hover:text-gray-800 text-5xl bg-[#F1F5F9]"
-              >
-                &times;
-              </button>
               <div className="text-[#777] absolute top-11 bg-[#F1F5F9] w-full">
                 <h2 className="text-2xl font-semibold">Roll: {rollNumber}</h2>
               </div>
@@ -94,6 +89,7 @@ const RollNumber = () => {
             </div>
           </div>
         </div>
+        
       )}
     </div>
   );
